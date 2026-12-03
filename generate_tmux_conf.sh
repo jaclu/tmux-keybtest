@@ -37,7 +37,7 @@ bind_char() {
         return
     fi
 
-    if [[ "$no_shift" = 1 ]]; then
+    if [[ "$no_shift" == 1 ]]; then
         # Indicate this key does not have a shift variant
         case "$mod" in
             S- | C-S- | M-S- | C-M-S-)
@@ -47,7 +47,7 @@ bind_char() {
             *) ;;
         esac
     fi
-    if [[ "$no_ctrl" = 1 ]]; then
+    if [[ "$no_ctrl" == 1 ]]; then
         # Indicate this key does not have a ctrl variant
         case "$mod" in
             C- | C-S- | C-M-)
@@ -57,7 +57,7 @@ bind_char() {
             *) ;;
         esac
     fi
-    if [[ "$no_meta" = 1 ]]; then
+    if [[ "$no_meta" == 1 ]]; then
         # Indicate this key does not have a meta variant
         case "$mod" in
             M- | M-S- | C-M- | C-S-M-)
@@ -846,7 +846,7 @@ tmux_vers_ok "$bind_n_vers_min" || {
     exit 1
 }
 
-[[ "$1" = "-m" ]] && {
+[[ "$1" == "-m" ]] && {
     tmux_vers_ok "$mouse_vers_min" || {
         echo "ERROR: mouse can't be used in this app prior to tmux $mouse_vers_min"
         exit 1
